@@ -1,0 +1,23 @@
+{
+  "name": "jitslabs-website",
+  "version": "1.0.0",
+  "description": "Jits Labs - Innovation Lab Website",
+  "main": "src/worker.js",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "deploy:staging": "wrangler deploy --env staging",
+    "tail": "wrangler tail"
+  },
+  "keywords": [
+    "cloudflare",
+    "workers",
+    "jitslabs",
+    "namibia"
+  ],
+  "author": "Jits Labs",
+  "license": "MIT",
+  "devDependencies": {
+    "wrangler": "^3.78.0"
+  }
+}

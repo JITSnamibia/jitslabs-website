@@ -1,0 +1,64 @@
+# Jits Labs Website - Cloudflare Workers Configuration
+# =====================================================
+
+name = "jitslabs-website"
+main = "src/worker.js"
+compatibility_date = "2025-01-02"
+
+# Enable workers.dev subdomain for testing
+workers_dev = true
+
+# Static Assets Configuration
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# HTML handling - clean URLs without trailing slashes
+html_handling = "drop-trailing-slash"
+
+# 404 handling - serve custom 404 page
+not_found_handling = "single-page-application"
+
+# Custom Domain Configuration (uncomment when ready)
+# [[routes]]
+# pattern = "jitslabs.org"
+# custom_domain = true
+
+[[routes]]
+pattern = "www.jitslabs.org"
+custom_domain = true
+
+# Environment Variables
+[vars]
+SITE_NAME = "Jits Labs"
+ENVIRONMENT = "production"
+
+# D1 Database for Chess Game
+[[d1_databases]]
+binding = "DB"
+database_name = "chess-game-db"
+database_id = "5c83f045-bcfa-4ddb-bc19-b5d62a5cd35e"
+
+# Development environment overrides
+[env.dev]
+name = "jitslabs-website-dev"
+workers_dev = true
+
+[env.dev.vars]
+ENVIRONMENT = "development"
+
+# Staging environment
+[env.staging]
+name = "jitslabs-website-staging"
+workers_dev = true
+
+[env.staging.vars]
+ENVIRONMENT = "staging"
+
+# Observability - Enable logging
+[observability]
+enabled = true
+
+# Placement - Smart placement for optimal performance
+[placement]
+mode = "smart"
